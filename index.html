@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC Tracker</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PC Tracker">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;background:#0f172a;color:white;padding:16px;padding-bottom:100px}
+h1{font-size:26px;margin:4px 0 2px}
+.sub{color:#94a3b8;font-size:14px;margin-bottom:14px}
+.card{background:#1e293b;border-radius:16px;padding:14px;margin-bottom:12px}
+label{font-size:13px;color:#cbd5e1}
+input,select{width:100%;padding:11px;border-radius:10px;border:0;background:#0f172a;color:white;margin:6px 0 10px;outline:none}
+button{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
+.add{background:#22c55e;color:#000}
+.del{background:#ef4444;color:white;padding:7px 10px;width:auto;font-size:12px;border-radius:8px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:11px;background:#334155;color:white;border-radius:12px}
+.tab.active{background:#22c55e;color:#000}
+.part{background:#0f172a;padding:10px;border-radius:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.part b{font-size:14px}.part small{color:#94a3b8}
+.progress{height:12px;background:#334155;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:#22c55e;width:0%}
+.install{background:#facc15;color:#000;margin-bottom:12px;display:none}
+.top{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<div class="top"><h1>💻 PC Tracker</h1><span>🔧</span></div>
+<div class="sub">Build your dream PC. Save parts, track budget.</div>
+<button id="installBtn" class="install">⬇️ Install App - Add to Home Screen</button>
+<div class="tabs">
+<button class="tab active" onclick="switchBuild(1)">Build 1</button>
+<button class="tab" onclick="switchBuild(2)">Build 2</button>
+<button class="tab" onclick="switchBuild(3)">Build 3</button>
+</div>
+<div class="card">
+<label>Build Name</label>
+<input id="buildName" placeholder="e.g. My £2k Beast" oninput="save()">
+<label>Budget: £<span id="budgetLabel">10000</span></label>
+<input type="range" id="budget" min="0" max="10000" step="50" value="10000" oninput="save()">
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>Spent: £<b id="spent">0</b></span><span>Left: £<b id="left">10000</b></span></div>
+<div class="progress" style="margin-top:10px"><div class="fill" id="bar"></div></div>
+</div>
+<div class="card">
+<label>Part Type</label>
+<select id="type"><option>CPU</option><option>GPU</option><option>RAM</option><option>Motherboard</option><option>Storage</option><option>PSU</option><option>Case</option><option>Cooler</option><option>Monitor</option><option>Other</option></select>
+<label>Part Name</label>
+<input id="name" placeholder="e.g. RTX 5070">
+<label>Price £</label>
+<input id="price" type="number" placeholder="0">
+<button class="add" onclick="addPart()">+ Add Part</button>
+<div id="list"></div>
+</div>
+<script>
+let current=1;
+let data=JSON.parse(localStorage.getItem('pcTrackerV2')||'{}');
+function getBuild(){ if(!data[current]) data[current]={name:'',budget:10000,parts:[]}; return data[current]; }
+function save(){
+  let b=getBuild();
+  b.name=document.getElementById('buildName').value;
+  b.budget=Number(document.getElementById('budget').value);
+  localStorage.setItem('pcTrackerV2',JSON.stringify(data));
+  render();
+}
+function switchBuild(n){
+  save(); current=n;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i+1===n));
+  let b=getBuild();
+  document.getElementById('buildName').value=b.name||'';
+  document.getElementById('budget').value=b.budget||10000;
+  render();
+}
+function addPart(){
+  let name=document.getElementById('name').value.trim();
+  let price=Number(document.getElementById('price').value||0);
+  let type=document.getElementById('type').value;
+  if(!name) return alert('Add a part name');
+  getBuild().parts.push({type,name,price});
+  document.getElementById('name').value=''; document.getElementById('price').value='';
+  save();
+}
+function delPart(i){ getBuild().parts.splice(i,1); save(); }
+function render(){
+  let b=getBuild();
+  let spent=b.parts.reduce((s,p)=>s+Number(p.price||0),0);
+  document.getElementById('spent').textContent=spent;
+  document.getElementById('left').textContent=b.budget-spent;
+  document.getElementById('budgetLabel').textContent=b.budget;
+  document.getElementById('bar').style.width=Math.min(100,(spent/b.budget*100)||0)+'%';
+  document.getElementById('list').innerHTML=b.parts.map((p,i)=>`<div class="part"><div><b>${p.type} - ${p.name}</b><br><small>£${p.price}</small></div><button class="del" onclick="delPart(${i})">Delete</button></div>`).join('') || '<p style="color:#94a3b8;font-size:13px;margin-top:10px">No parts yet. Add your first part above.</p>';
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='block'; });
+document.getElementById('installBtn').onclick=async()=>{
+  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById('installBtn').style.display='none'; }
+  else{ alert('On iPhone: Tap Share > Add to Home Screen\nOn Android: Tap ⋮ > Add to Home Screen'); }
+};
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+switchBuild(1);
+</script>
+</body>
+</html>
