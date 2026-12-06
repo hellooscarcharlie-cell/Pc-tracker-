@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Tracker</title>
+<style>
+body{font-family:sans-serif;background:#111;color:white;padding:20px;text-align:center}
+h1{color:#4CAF50}
+.card{background:#222;padding:20px;border-radius:15px;margin:15px 0}
+button{background:#4CAF50;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:18px;width:100%;margin-top:10px}
+input{width:100%;padding:12px;border-radius:10px;border:none;margin:10px 0;font-size:16px}
+</style>
+</head>
+<body>
+<h1>PC Tracker</h1>
+<div class="card">
+<h2>Add PC</h2>
+<input id="name" placeholder="PC Name e.g. PC 1">
+<input id="note" placeholder="Note e.g. Needs RAM">
+<button onclick="addPC()">Save PC</button>
+</div>
+<div id="list"></div>
+<script>
+let pcs = JSON.parse(localStorage.getItem('pcs')||'[]');
+function show(){
+document.getElementById('list').innerHTML = pcs.map((p,i)=>`<div class="card"><b>${p.name}</b><br>${p.note}<br><button onclick="del(${i})">Delete</button></div>`).join('') || '<p>No PCs yet</p>';
+}
+function addPC(){
+let n=document.getElementById('name').value;
+let note=document.getElementById('note').value;
+if(!n) return alert('Type a PC name');
+pcs.push({name:n,note:note});
+localStorage.setItem('pcs',JSON.stringify(pcs));
+document.getElementById('name').value='';
+document.getElementById('note').value='';
+show();
+}
+function del(i){pcs.splice(i,1);localStorage.setItem('pcs',JSON.stringify(pcs));show();}
+show();
+</script>
+</body>
+</html>
