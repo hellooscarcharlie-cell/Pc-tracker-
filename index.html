@@ -1,110 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PC Tracker</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PC Tracker">
-<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC TRACKER</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:#0f172a;color:white;padding:16px;padding-bottom:100px}
-h1{font-size:26px;margin:4px 0 2px}
-.sub{color:#94a3b8;font-size:14px;margin-bottom:14px}
-.card{background:#1e293b;border-radius:16px;padding:14px;margin-bottom:12px}
-label{font-size:13px;color:#cbd5e1}
-input,select{width:100%;padding:11px;border-radius:10px;border:0;background:#0f172a;color:white;margin:6px 0 10px;outline:none}
-button{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer}
-.add{background:#22c55e;color:#000}
-.del{background:#ef4444;color:white;padding:7px 10px;width:auto;font-size:12px;border-radius:8px}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tab{flex:1;padding:11px;background:#334155;color:white;border-radius:12px}
-.tab.active{background:#22c55e;color:#000}
-.part{background:#0f172a;padding:10px;border-radius:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.part b{font-size:14px}.part small{color:#94a3b8}
-.progress{height:12px;background:#334155;border-radius:99px;overflow:hidden}
-.fill{height:100%;background:#22c55e;width:0%}
-.install{background:#facc15;color:#000;margin-bottom:12px;display:none}
-.top{display:flex;justify-content:space-between;align-items:center}
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#070812;color:white;padding:16px}
+.top{background:linear-gradient(135deg,#7c3aed,#2563eb);padding:20px;border-radius:24px}
+.top h1{margin:0;font-size:28px}
+.top p{margin:6px 0 0;opacity:.9}
+.card{background:#12142b;border:1px solid #262a4d;border-radius:20px;padding:16px;margin:16px 0}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button{flex:1;background:#12142b;color:#94a3b8;border:1px solid #262a4d;padding:12px;border-radius:12px;font-weight:800}
+.tabs button.active{background:#7c3aed;color:white}
+input{background:#0a0b1e;border:1px solid #2a2e55;color:white;padding:13px;border-radius:14px;font-size:15px;outline:none;width:100%}
+button{cursor:pointer}
+.btn{background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;border:0;padding:13px;border-radius:14px;font-weight:800;width:100%}
+.shop-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.shop-btns a{flex:1;min-width:30%;background:#0a0b1e;border:1px solid #2a2e55;color:white;text-align:center;padding:10px;border-radius:12px;text-decoration:none;font-weight:700;font-size:13px}
+.sort-row{display:flex;gap:8px;margin:12px 0}
+.sort-row button{flex:1;background:#12142b;color:#94a3b8;border:1px solid #262a4d;padding:12px;border-radius:12px;font-weight:700;font-size:13px}
+.sort-row button.active{background:#7c3aed;color:white}
+.pick-card{background:linear-gradient(135deg,#7c3aed,#2563eb);border-radius:20px;padding:16px;margin:12px 0}
+.pick-card h2{margin:6px 0 4px}
+.pick-card p{margin:0;opacity:.9}
+.part{background:#171a3a;border:1px solid #262a4d;border-radius:20px;padding:16px;margin:12px 0}
+.part h3{margin:0}
+.price{font-size:22px;font-weight:800}
+.badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px}
+.deal{background:#22c55e;color:#04120a}
+.watch{background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b55}
+.del{background:#ef444422;color:#ef4444;border:1px solid #ef444455;padding:10px 14px;border-radius:12px;font-weight:800}
+.shop-row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.shop-row b{flex:1}
+.bar{height:10px;background:#1e213f;border-radius:999px;overflow:hidden;margin-top:10px}
+.bar div{height:100%;background:linear-gradient(90deg,#7c3aed,#22c55e)}
+input[type=range]{width:100%;accent-color:#7c3aed}
 </style>
 </head>
 <body>
-<div class="top"><h1>💻 PC Tracker</h1><span>🔧</span></div>
-<div class="sub">Build your dream PC. Save parts, track budget.</div>
-<button id="installBtn" class="install">⬇️ Install App - Add to Home Screen</button>
+<div class="top"><h1>⚡ PC TRACKER</h1><p>Track prices. Catch deals. Build your rig.</p></div>
+
 <div class="tabs">
-<button class="tab active" onclick="switchBuild(1)">Build 1</button>
-<button class="tab" onclick="switchBuild(2)">Build 2</button>
-<button class="tab" onclick="switchBuild(3)">Build 3</button>
+<button id="tab1" class="active" onclick="switchBuild(0)">Build 1</button>
+<button id="tab2" onclick="switchBuild(1)">Build 2</button>
+<button id="tab3" onclick="switchBuild(2)">Build 3</button>
 </div>
+
 <div class="card">
-<label>Build Name</label>
-<input id="buildName" placeholder="e.g. My £2k Beast" oninput="save()">
-<label>Budget: £<span id="budgetLabel">10000</span></label>
-<input type="range" id="budget" min="0" max="10000" step="50" value="10000" oninput="save()">
-<div style="display:flex;justify-content:space-between;font-size:13px"><span>Spent: £<b id="spent">0</b></span><span>Left: £<b id="left">10000</b></span></div>
-<div class="progress" style="margin-top:10px"><div class="fill" id="bar"></div></div>
+<div style="font-weight:800;margin-bottom:10px">💰 YOUR BUDGET</div>
+<input type="range" id="budgetSlider" min="100" max="10000" step="50" value="10000">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8"><span>£100</span><span id="sliderVal">£10000</span><span>£10000</span></div>
+<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:#94a3b8"><div>Budget: <b style="color:white" id="budgetText">£10000</b></div><div>Spent: <b style="color:white" id="spentText">£0</b></div><div>Left: <b style="color:white" id="leftText">£0</b></div></div>
+<div class="bar"><div id="budgetBar" style="width:0%"></div></div>
+<div id="budgetStatus" style="text-align:center;font-weight:800;margin-top:10px"></div>
 </div>
+
 <div class="card">
-<label>Part Type</label>
-<select id="type"><option>CPU</option><option>GPU</option><option>RAM</option><option>Motherboard</option><option>Storage</option><option>PSU</option><option>Case</option><option>Cooler</option><option>Monitor</option><option>Other</option></select>
-<label>Part Name</label>
-<input id="name" placeholder="e.g. RTX 5070">
-<label>Price £</label>
-<input id="price" type="number" placeholder="0">
-<button class="add" onclick="addPart()">+ Add Part</button>
+<div style="font-weight:800">🔍 SEARCH A PART</div>
+<p style="color:#94a3b8;font-size:13px">Type a part, check the shops, then add the prices you find.</p>
+<input id="searchName" placeholder="e.g. RTX 5070">
+<div class="shop-btns" id="shopLinks"></div>
+<div style="display:flex;gap:8px">
+<input id="shopName" placeholder="Shop e.g. Scan">
+<input id="shopPrice" type="number" placeholder="Price £">
+</div>
+<button class="btn" style="margin-top:10px" onclick="addShopPrice()">+ Add Shop Price</button>
+<div id="shopList"></div>
+<div id="pickBox"></div>
+<div class="sort-row">
+<button id="btnSuggested" class="active" onclick="setMode('suggested')">⭐ Suggested Buy</button>
+<button id="btnLow" onclick="setMode('low')">💸 Cheapest</button>
+<button id="btnHigh" onclick="setMode('high')">💎 Most Expensive</button>
+</div>
+<button class="btn" onclick="addSearchedToBuild()">+ Add Suggested Part To Build ↓</button>
+</div>
+
+<div class="card">
+<div style="font-weight:800;margin-bottom:10px">+ Add Part To <span id="buildName">Build 1</span></div>
+<input id="name" placeholder="Part e.g. RTX 5070" style="margin-bottom:8px">
+<input id="price" type="number" placeholder="Price £" style="margin-bottom:8px">
+<input id="target" type="number" placeholder="Target price £ (optional)" style="margin-bottom:8px">
+<input id="link" placeholder="Paste shop link" style="margin-bottom:10px">
+<button class="btn" onclick="addPart()">+ Add Part</button>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Your Build</h2><b id="total" style="font-size:24px">£0</b></div>
 <div id="list"></div>
-</div>
+
 <script>
-let current=1;
-let data=JSON.parse(localStorage.getItem('pcTrackerV2')||'{}');
-function getBuild(){ if(!data[current]) data[current]={name:'',budget:10000,parts:[]}; return data[current]; }
-function save(){
-  let b=getBuild();
-  b.name=document.getElementById('buildName').value;
-  b.budget=Number(document.getElementById('budget').value);
-  localStorage.setItem('pcTrackerV2',JSON.stringify(data));
+var builds=[[{n:"Ryzen 5 9600x",p:140,t:140,link:"https://www.scan.co.uk/search?q=Ryzen+5+9600x"}],[],[]];
+var currentBuild=0;
+var budget=10000;
+var shopPrices=[];
+var currentMode='suggested';
+var searchedName="";
+
+function save(){try{localStorage.setItem('pc_builds',JSON.stringify(builds));localStorage.setItem('pc_budget',budget);}catch(e){}}
+function load(){try{var b=JSON.parse(localStorage.getItem('pc_builds'));if(b&&b.length==3)builds=b;var bg=Number(localStorage.getItem('pc_budget'));if(bg)budget=bg;}catch(e){}}
+load();
+
+function switchBuild(i){currentBuild=i;document.getElementById('tab1').className=i==0?'active':'';document.getElementById('tab2').className=i==1?'active':'';document.getElementById('tab3').className=i==2?'active':'';document.getElementById('buildName').innerHTML='Build '+(i+1);render();}
+
+function updateShopLinks(){
+  var q=document.getElementById('searchName').value||"RTX 5070";
+  searchedName=q;
+  var e=encodeURIComponent(q);
+  document.getElementById('shopLinks').innerHTML=
+  '<a target="_blank" href="https://www.scan.co.uk/search?q='+e+'">Scan</a>'+
+  '<a target="_blank" href="https://www.amazon.co.uk/s?k='+e+'">Amazon</a>'+
+  '<a target="_blank" href="https://www.overclockers.co.uk/search?q='+e+'">Overclockers</a>'+
+  '<a target="_blank" href="https://www.cclonline.com/search/?q='+e+'">CCL</a>'+
+  '<a target="_blank" href="https://www.ebuyer.com/search?q='+e+'">Ebuyer</a>'+
+  '<a target="_blank" href="https://www.google.com/search?q='+e+'">Google</a>';
+}
+document.getElementById('searchName').oninput=updateShopLinks;
+updateShopLinks();
+
+function addShopPrice(){
+  var s=document.getElementById('shopName').value;
+  var p=Number(document.getElementById('shopPrice').value);
+  if(!s||!p) return alert("Type shop + price");
+  shopPrices.push({s:s,p:p});
+  document.getElementById('shopName').value="";document.getElementById('shopPrice').value="";
   render();
 }
-function switchBuild(n){
-  save(); current=n;
-  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i+1===n));
-  let b=getBuild();
-  document.getElementById('buildName').value=b.name||'';
-  document.getElementById('budget').value=b.budget||10000;
+function setMode(m){
+  currentMode=m;
+  document.getElementById('btnSuggested').className=m=='suggested'?'active':'';
+  document.getElementById('btnLow').className=m=='low'?'active':'';
+  document.getElementById('btnHigh').className=m=='high'?'active':'';
   render();
+}
+function getPick(){
+  if(!shopPrices.length) return null;
+  if(currentMode=='low'){
+    var c=shopPrices[0]; for(var i=1;i<shopPrices.length;i++) if(shopPrices[i].p<c.p) c=shopPrices[i];
+    return {label:"💸 CHEAPEST", shop:c, reason:"Lowest price found for "+searchedName};
+  }
+  if(currentMode=='high'){
+    var h=shopPrices[0]; for(var i=1;i<shopPrices.length;i++) if(shopPrices[i].p>h.p) h=shopPrices[i];
+    return {label:"💎 MOST EXPENSIVE", shop:h, reason:"Highest price found - avoid this one!"};
+  }
+  var c2=shopPrices[0]; for(var i=1;i<shopPrices.length;i++) if(shopPrices[i].p<c2.p) c2=shopPrices[i];
+  return {label:"⭐ SUGGESTED BUY", shop:c2, reason:"Best value - buy "+searchedName+" from "+c2.s};
+}
+function addSearchedToBuild(){
+  var pick=getPick();
+  if(!pick) return alert("Add at least 1 shop price first");
+  builds[currentBuild].push({n:searchedName||"Part",p:pick.shop.p,t:pick.shop.p,link:""});
+  save(); render();
 }
 function addPart(){
-  let name=document.getElementById('name').value.trim();
-  let price=Number(document.getElementById('price').value||0);
-  let type=document.getElementById('type').value;
-  if(!name) return alert('Add a part name');
-  getBuild().parts.push({type,name,price});
-  document.getElementById('name').value=''; document.getElementById('price').value='';
-  save();
+  var n=document.getElementById('name').value;
+  var p=Number(document.getElementById('price').value);
+  var t=Number(document.getElementById('target').value)||p;
+  var l=document.getElementById('link').value||"https://www.scan.co.uk/search?q="+encodeURIComponent(n);
+  if(!n||!p) return alert("Type name + price");
+  builds[currentBuild].push({n:n,p:p,t:t,link:l});
+  document.getElementById('name').value="";document.getElementById('price').value="";document.getElementById('target').value="";document.getElementById('link').value="";
+  save(); render();
 }
-function delPart(i){ getBuild().parts.splice(i,1); save(); }
 function render(){
-  let b=getBuild();
-  let spent=b.parts.reduce((s,p)=>s+Number(p.price||0),0);
-  document.getElementById('spent').textContent=spent;
-  document.getElementById('left').textContent=b.budget-spent;
-  document.getElementById('budgetLabel').textContent=b.budget;
-  document.getElementById('bar').style.width=Math.min(100,(spent/b.budget*100)||0)+'%';
-  document.getElementById('list').innerHTML=b.parts.map((p,i)=>`<div class="part"><div><b>${p.type} - ${p.name}</b><br><small>£${p.price}</small></div><button class="del" onclick="delPart(${i})">Delete</button></div>`).join('') || '<p style="color:#94a3b8;font-size:13px;margin-top:10px">No parts yet. Add your first part above.</p>';
+  var parts=builds[currentBuild];
+  var total=0, html="";
+  for(var i=0;i<parts.length;i++){
+    var part=parts[i]; total+=part.p;
+    var isDeal=part.p<=part.t;
+    html+='<div class="part"><h3>'+part.n+'</h3><div style="display:flex;gap:8px;align-items:center;margin:8px 0"><span class="price">£'+part.p+'</span><span style="color:#94a3b8;font-size:13px">Target £'+part.t+'</span><span class="badge '+(isDeal?'deal':'watch')+'">'+(isDeal?'🔥 DEAL!':'👀 WATCH')+'</span></div><div style="display:flex;gap:8px"><a style="flex:1;background:#22c55e;color:#04120a;text-align:center;padding:12px;border-radius:12px;font-weight:800;text-decoration:none" target="_blank" href="'+part.link+'">View in Shop</a><button class="del" onclick="delPart('+i+')">✕</button></div></div>';
+  }
+  document.getElementById('list').innerHTML=html||"<p style='color:#94a3b8'>No parts yet in this build.</p>";
+  document.getElementById('total').innerHTML="£"+total;
+  var left=budget-total;
+  document.getElementById('budgetText').innerHTML="£"+budget;
+  document.getElementById('spentText').innerHTML="£"+total;
+  document.getElementById('leftText').innerHTML="£"+left;
+  document.getElementById('budgetBar').style.width=Math.min(100,Math.round(total/budget*100))+"%";
+  document.getElementById('budgetStatus').innerHTML=left<0?"🚨 OVER BUDGET BY £"+Math.abs(left):"✅ £"+left+" left";
+  document.getElementById('budgetStatus').style.color=left<0?"#ef4444":"#22c55e";
+  document.getElementById('budgetSlider').value=budget;
+  document.getElementById('sliderVal').innerHTML="£"+budget;
+
+  var sh="";
+  for(var j=0;j<shopPrices.length;j++){
+    sh+='<div class="shop-row"><b>'+shopPrices[j].s+'</b><span>£'+shopPrices[j].p+'</span><button class="del" onclick="delShop('+j+')">✕</button></div>';
+  }
+  document.getElementById('shopList').innerHTML=sh;
+  var pick=getPick();
+  if(pick){
+    document.getElementById('pickBox').innerHTML='<div class="pick-card"><div style="font-size:12px;font-weight:800">'+pick.label+'</div><h2>'+pick.shop.s+' - £'+pick.shop.p+'</h2><p>'+pick.reason+'</p><p style="margin-top:6px"><b>'+searchedName+'</b></p></div>';
+  } else {
+    document.getElementById('pickBox').innerHTML='<p style="color:#94a3b8;font-size:13px">Add 2-3 shop prices above, then tap Suggested / Cheapest / Most Expensive to see the pick.</p>';
+  }
 }
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='block'; });
-document.getElementById('installBtn').onclick=async()=>{
-  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById('installBtn').style.display='none'; }
-  else{ alert('On iPhone: Tap Share > Add to Home Screen\nOn Android: Tap ⋮ > Add to Home Screen'); }
-};
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-switchBuild(1);
+function delPart(i){builds[currentBuild].splice(i,1);save();render();}
+function delShop(i){shopPrices.splice(i,1);render();}
+document.getElementById('budgetSlider').oninput=function(){budget=Number(this.value);save();render();};
+switchBuild(0);
 </script>
 </body>
 </html>
