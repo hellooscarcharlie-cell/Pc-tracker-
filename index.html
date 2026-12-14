@@ -275,5 +275,6 @@ document.getElementById('budgetSlider').addEventListener('input', function(){ se
 document.getElementById('searchBox').addEventListener('input', function(){ searchTerm=this.value.toLowerCase(); render(); });
 render();
 </script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 </body>
 </html>
